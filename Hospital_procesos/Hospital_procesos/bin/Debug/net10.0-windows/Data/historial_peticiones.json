@@ -1,5 +1,394 @@
 [
   {
+    "idPeticion": "SOL-2026-032",
+    "fechaHora": "2026-11-28T19:46:35.2120755+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Suero)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-032",
+    "tipoMuestra": "Suero",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-032\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-032\u0022,\r\n    \u0022tipo\u0022: \u0022Suero\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022TRI\u0022,\r\n      \u0022valorMedido\u0022: 43,\r\n      \u0022unidad\u0022: \u0022mg/dL\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-032\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022TRI\u0022,\r\n      \u0022valorMedido\u0022: 43,\r\n      \u0022unidad\u0022: \u0022mg/dL\u0022,\r\n      \u0022clasificacion\u0022: \u0022Dentro del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "TRI",
+        "valorMedido": 43,
+        "unidad": "mg/dL"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "TRI",
+        "valorMedido": 43,
+        "unidad": "mg/dL",
+        "clasificacion": "Dentro del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-031",
+    "fechaHora": "2026-11-28T19:33:24.5351497+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Sangre)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Sangre",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-031\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Sangre\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    },\r\n    {\r\n      \u0022codigo\u0022: \u0022TRI\u0022,\r\n      \u0022valorMedido\u0022: 31,\r\n      \u0022unidad\u0022: \u0022mg/dL\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-031\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    },\r\n    {\r\n      \u0022codigo\u0022: \u0022TRI\u0022,\r\n      \u0022valorMedido\u0022: 31,\r\n      \u0022unidad\u0022: \u0022mg/dL\u0022,\r\n      \u0022clasificacion\u0022: \u0022Dentro del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      },
+      {
+        "codigo": "TRI",
+        "valorMedido": 31,
+        "unidad": "mg/dL"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      },
+      {
+        "codigo": "TRI",
+        "valorMedido": 31,
+        "unidad": "mg/dL",
+        "clasificacion": "Dentro del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-030",
+    "fechaHora": "2026-11-28T19:32:42.8372279+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-030\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-030\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-029",
+    "fechaHora": "2026-11-28T19:32:42.695581+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-029\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-029\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-028",
+    "fechaHora": "2026-11-28T19:32:42.5355217+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-028\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-028\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-027",
+    "fechaHora": "2026-11-28T19:32:42.3789849+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-027\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-027\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-026",
+    "fechaHora": "2026-11-28T19:32:42.1967544+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-026\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-026\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-025",
+    "fechaHora": "2026-11-28T19:32:41.7943909+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-025\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-025\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-024",
+    "fechaHora": "2026-11-28T19:32:41.2491689+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-024\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-024\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-023",
+    "fechaHora": "2026-11-28T19:32:40.5619873+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-023\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-023\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-022",
+    "fechaHora": "2026-11-28T19:32:40.1061398+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-022\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-022\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-021",
+    "fechaHora": "2026-11-28T19:32:39.4385495+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-021\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-021\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-020",
+    "fechaHora": "2026-11-28T19:32:37.4181032+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-020\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-020\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-019",
+    "fechaHora": "2026-11-28T19:32:35.2588323+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-019",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-019\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-019\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-019\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 32,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 32,
+        "unidad": "lpm",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
     "idPeticion": "SOL-2026-018",
     "fechaHora": "2026-11-28T18:47:53.0258917+01:00",
     "tipoOperacion": "An\u00E1lisis de Laboratorio (Sangre)",

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "6RpCeIrWxoI=",
+  "dgSpecHash": "ar2OgSDdy4M=",
   "success": true,
-  "projectFilePath": "C:\\Users\\ipadr\\Desktop\\TRABAJO_DIN\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_Trabajo_DIN\\Sistema_Gestion\\Sistema_Gestion.csproj",
+  "projectFilePath": "C:\\Users\\ipadr\\Desktop\\TRABAJO_DIN\\Anthony_Unai_Desafio_PSP_y_DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_Trabajo_DIN\\Sistema_Gestion\\Sistema_Gestion.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\ipadr\\.nuget\\packages\\bouncycastle.cryptography\\2.6.2\\bouncycastle.cryptography.2.6.2.nupkg.sha512",
     "C:\\Users\\ipadr\\.nuget\\packages\\google.protobuf\\3.35.0\\google.protobuf.3.35.0.nupkg.sha512",

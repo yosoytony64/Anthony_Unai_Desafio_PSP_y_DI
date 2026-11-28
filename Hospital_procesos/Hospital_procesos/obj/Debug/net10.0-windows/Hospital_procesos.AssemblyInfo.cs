@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Hospital_procesos")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+98f9ba2e09cf2c3e9ebb151cbf7dd85f68e079e3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f7da375cbff0cff3e22bb1f203539cab1e1b2601")]
 [assembly: System.Reflection.AssemblyProductAttribute("Hospital_procesos")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Hospital_procesos")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

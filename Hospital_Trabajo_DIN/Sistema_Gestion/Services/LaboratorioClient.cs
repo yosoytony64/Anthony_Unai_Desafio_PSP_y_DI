@@ -1,5 +1,6 @@
 using System.IO;
 using System.IO.Pipes;
+using System.Text;
 using System.Text.Json;
 using Sistema_Gestion.Models;
 
@@ -7,12 +8,12 @@ namespace Sistema_Gestion.Services
 {
     // Cliente del Named Pipe: envía la solicitud en JSON a la aplicación de procesamiento
     // y devuelve la respuesta. Además guarda los JSON enviados y recibidos en archivos.
-
+    
     // PROTOCOLO (hay que acordarlo con la otra aplicación):
     //   - Nombre del pipe: HospitalLabPipe
     //   - Un mensaje = un JSON en UNA sola línea, terminado con salto de línea.
     //   - La aplicación 1 envía una línea y la aplicación 2 responde con otra línea.
-    //   - Codificación UTF-8.Anthony LEE ESTO 
+    //   - Codificación UTF-8.
     public class LaboratorioClient
     {
         private const string NombrePipe = "HospitalLabPipe";
@@ -55,8 +56,14 @@ namespace Sistema_Gestion.Services
             using var cliente = new NamedPipeClientStream(".", NombrePipe, PipeDirection.InOut, PipeOptions.Asynchronous);
             await cliente.ConnectAsync(TiempoEsperaMs);
 
-            using var escritor = new StreamWriter(cliente) { AutoFlush = true };
-            using var lector = new StreamReader(cliente);
+            // El escritor y el lector comparten el mismo pipe. NO se ponen en un 'using':
+            // cerrar el lector cerraría también el pipe y, al cerrar después el escritor,
+            // intentaría vaciar un pipe ya cerrado ("Cannot access a closed pipe").
+            // No hace falta cerrarlos: AutoFlush envía los datos al momento y el pipe
+            // se cierra al terminar el método, porque 'cliente' sí está en un 'using'.
+            var codificacion = new UTF8Encoding(false);
+            var escritor = new StreamWriter(cliente, codificacion) { AutoFlush = true };
+            var lector = new StreamReader(cliente, codificacion);
 
             // 3. Enviamos la solicitud (una línea).
             await escritor.WriteLineAsync(jsonEnviado);
