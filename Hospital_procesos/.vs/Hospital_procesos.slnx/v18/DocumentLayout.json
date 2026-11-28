@@ -3,12 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\y4994\\OneDrive\\Escritorio\\Desafio PSP-DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_procesos\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|c:\\users\\y4994\\onedrive\\escritorio\\desafio psp-di\\anthony_unai_desafio_psp_y_di\\hospital_procesos\\hospital_procesos\\hospital_procesos.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|solutionrelative:hospital_procesos\\hospital_procesos.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|c:\\users\\y4994\\onedrive\\escritorio\\desafio psp-di\\anthony_unai_desafio_psp_y_di\\hospital_procesos\\hospital_procesos\\services\\procesadorlaboratorioservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|solutionrelative:hospital_procesos\\services\\procesadorlaboratorioservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|c:\\users\\y4994\\onedrive\\escritorio\\desafio psp-di\\anthony_unai_desafio_psp_y_di\\hospital_procesos\\hospital_procesos\\services\\namedpipeserverservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|solutionrelative:hospital_procesos\\services\\namedpipeserverservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|c:\\users\\y4994\\onedrive\\escritorio\\desafio psp-di\\anthony_unai_desafio_psp_y_di\\hospital_procesos\\hospital_procesos\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|solutionrelative:hospital_procesos\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|c:\\users\\y4994\\onedrive\\escritorio\\desafio psp-di\\anthony_unai_desafio_psp_y_di\\hospital_procesos\\hospital_procesos\\hospital_procesos.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|solutionrelative:hospital_procesos\\hospital_procesos.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|c:\\users\\y4994\\onedrive\\escritorio\\desafio psp-di\\anthony_unai_desafio_psp_y_di\\hospital_procesos\\hospital_procesos\\models\\respuestalab.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|solutionrelative:hospital_procesos\\models\\respuestalab.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F0F46A76-7F45-FD62-8268-8171982CB389}|Hospital_procesos\\Hospital_procesos.csproj|c:\\users\\y4994\\onedrive\\escritorio\\desafio psp-di\\anthony_unai_desafio_psp_y_di\\hospital_procesos\\hospital_procesos\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -22,7 +34,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -34,13 +46,55 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RespuestaLab.cs",
+              "DocumentMoniker": "C:\\Users\\y4994\\OneDrive\\Escritorio\\Desafio PSP-DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_procesos\\Hospital_procesos\\Models\\RespuestaLab.cs",
+              "RelativeDocumentMoniker": "Hospital_procesos\\Models\\RespuestaLab.cs",
+              "ToolTip": "C:\\Users\\y4994\\OneDrive\\Escritorio\\Desafio PSP-DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_procesos\\Hospital_procesos\\Models\\RespuestaLab.cs",
+              "RelativeToolTip": "Hospital_procesos\\Models\\RespuestaLab.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T18:21:19.965Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "ProcesadorLaboratorioService.cs",
+              "DocumentMoniker": "C:\\Users\\y4994\\OneDrive\\Escritorio\\Desafio PSP-DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_procesos\\Hospital_procesos\\Services\\ProcesadorLaboratorioService.cs",
+              "RelativeDocumentMoniker": "Hospital_procesos\\Services\\ProcesadorLaboratorioService.cs",
+              "ToolTip": "C:\\Users\\y4994\\OneDrive\\Escritorio\\Desafio PSP-DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_procesos\\Hospital_procesos\\Services\\ProcesadorLaboratorioService.cs",
+              "RelativeToolTip": "Hospital_procesos\\Services\\ProcesadorLaboratorioService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T18:20:49.578Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NamedPipeServerService.cs",
+              "DocumentMoniker": "C:\\Users\\y4994\\OneDrive\\Escritorio\\Desafio PSP-DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_procesos\\Hospital_procesos\\Services\\NamedPipeServerService.cs",
+              "RelativeDocumentMoniker": "Hospital_procesos\\Services\\NamedPipeServerService.cs",
+              "ToolTip": "C:\\Users\\y4994\\OneDrive\\Escritorio\\Desafio PSP-DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_procesos\\Hospital_procesos\\Services\\NamedPipeServerService.cs",
+              "RelativeToolTip": "Hospital_procesos\\Services\\NamedPipeServerService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAP8AAABeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T12:59:01.056Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Hospital_procesos",
               "DocumentMoniker": "C:\\Users\\y4994\\OneDrive\\Escritorio\\Desafio PSP-DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_procesos\\Hospital_procesos\\Hospital_procesos.csproj",
               "RelativeDocumentMoniker": "Hospital_procesos\\Hospital_procesos.csproj",
               "ToolTip": "C:\\Users\\y4994\\OneDrive\\Escritorio\\Desafio PSP-DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_procesos\\Hospital_procesos\\Hospital_procesos.csproj",
               "RelativeToolTip": "Hospital_procesos\\Hospital_procesos.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-11-13T11:54:43.483Z",
               "EditorCaption": "",
@@ -48,7 +102,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "C:\\Users\\y4994\\OneDrive\\Escritorio\\Desafio PSP-DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_procesos\\Hospital_procesos\\MainWindow.xaml",
               "RelativeDocumentMoniker": "Hospital_procesos\\MainWindow.xaml",
@@ -61,7 +115,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\y4994\\OneDrive\\Escritorio\\Desafio PSP-DI\\Anthony_Unai_Desafio_PSP_y_DI\\Hospital_procesos\\Hospital_procesos\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "Hospital_procesos\\MainWindow.xaml.cs",

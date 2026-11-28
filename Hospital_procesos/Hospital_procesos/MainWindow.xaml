@@ -4,9 +4,505 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Hospital_procesos"
+        xmlns:vm="clr-namespace:Hospital_procesos.ViewModels"
+        xmlns:converters="clr-namespace:Hospital_procesos.Converters"
         mc:Ignorable="d"
-        Title="Gestion de Procesos" Height="450" Width="800">
-    <Grid>
-            
+        Title="Hospital_procesos — Servidor de Análisis Clínicos" 
+        Height="800" Width="1200" MinHeight="680" MinWidth="1020"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F9" FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <converters:EstadoToBrushConverter x:Key="EstadoBrushConv" />
+        <BooleanToVisibilityConverter x:Key="BoolToVisConv" />
+
+        <!-- Estilos generales -->
+        <Style x:Key="CardPanel" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="BorderBrush" Value="#E2E8F0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,7" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <!-- Cabecera Superior -->
+            <RowDefinition Height="Auto" />
+            <!-- Contenido Principal con Pestañas -->
+            <RowDefinition Height="*" />
+            <!-- Barra de Estado Inferior -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- CABECERA -->
+        <Border Grid.Row="0" Style="{StaticResource CardPanel}" Margin="0,0,0,14" Background="#1E293B">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Título y Subtítulo -->
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="🏥" FontSize="24" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <TextBlock Text="Hospital_procesos" FontSize="22" FontWeight="Bold" Foreground="White" />
+                        <Border Background="#0EA5E9" CornerRadius="4" Padding="6,2" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="SERVIDOR NAMED PIPES" FontSize="11" FontWeight="Bold" Foreground="White" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Text="Procesamiento y clasificación de análisis de laboratorio en tiempo real" 
+                               Foreground="#94A3B8" FontSize="12" Margin="34,4,0,0" />
+                </StackPanel>
+
+                <!-- Métricas rápidas -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,30,0">
+                    <Border Background="#334155" CornerRadius="6" Padding="12,6" Margin="0,0,8,0">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="TOTAL" FontSize="10" FontWeight="Bold" Foreground="#94A3B8" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding TotalPeticiones}" FontSize="16" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#14532D" CornerRadius="6" Padding="12,6" Margin="0,0,8,0">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="CORRECTAS" FontSize="10" FontWeight="Bold" Foreground="#86EFAC" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding TotalCorrectas}" FontSize="16" FontWeight="Bold" Foreground="#4ADE80" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#7F1D1D" CornerRadius="6" Padding="12,6">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="ERRORES" FontSize="10" FontWeight="Bold" Foreground="#FCA5A5" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding TotalErrores}" FontSize="16" FontWeight="Bold" Foreground="#F87171" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Controles del Servidor -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="▶ Iniciar Servidor" Command="{Binding IniciarServidorCommand}"
+                            Background="#10B981" Foreground="White" Margin="0,0,8,0">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="6" />
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                    <Button Content="⏹ Detener" Command="{Binding DetenerServidorCommand}"
+                            Background="#EF4444" Foreground="White">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="6" />
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- CONTENIDO CON PESTAÑAS -->
+        <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0">
+            <!-- PESTAÑA 1: MONITOR DE PETICIONES -->
+            <TabItem Header="📋 Registro de Peticiones" FontSize="14" FontWeight="SemiBold">
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <!-- Lista de peticiones -->
+                        <ColumnDefinition Width="6*" />
+                        <!-- Panel de Detalle -->
+                        <ColumnDefinition Width="5*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- TABLA DE HISTORIAL (DATAGRID) -->
+                    <Border Grid.Column="0" Style="{StaticResource CardPanel}" Margin="0,0,10,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                <TextBlock Text="Historial de Peticiones Recibidas" FontSize="15" FontWeight="Bold" Foreground="#1E293B" DockPanel.Dock="Left" VerticalAlignment="Center" />
+                                <Button Content="🗑 Limpiar Historial" Command="{Binding LimpiarHistorialCommand}"
+                                        DockPanel.Dock="Right" Background="#F1F5F9" Foreground="#64748B" FontSize="11" Padding="8,4" />
+                            </DockPanel>
+
+                            <!-- DataGrid con las 5 columnas obligatorias -->
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding Peticiones}" 
+                                      SelectedItem="{Binding PeticionSeleccionada, Mode=TwoWay}"
+                                      AutoGenerateColumns="False" IsReadOnly="True"
+                                      SelectionMode="Single" HeadersVisibility="Column"
+                                      GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E2E8F0"
+                                      BorderThickness="1" BorderBrush="#CBD5E1" Background="White"
+                                      RowHeight="36">
+                                <DataGrid.Columns>
+                                    <!-- 1. ID de petición -->
+                                    <DataGridTextColumn Header="ID Petición" Binding="{Binding IdPeticion}" Width="110">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontWeight" Value="SemiBold" />
+                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                <Setter Property="Padding" Value="6,0" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- 2. Fecha y hora de recepción -->
+                                    <DataGridTextColumn Header="Fecha / Hora" Binding="{Binding FechaHoraFormateada}" Width="135">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                <Setter Property="Foreground" Value="#64748B" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- 3. Tipo de operación -->
+                                    <DataGridTextColumn Header="Tipo de Operación" Binding="{Binding TipoOperacion}" Width="140">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- 4. Estado final con color diferenciador -->
+                                    <DataGridTemplateColumn Header="Estado Final" Width="160">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                        Background="{Binding EstadoFinal, Converter={StaticResource EstadoBrushConv}}">
+                                                    <TextBlock Text="{Binding EstadoFinal}" Foreground="White" FontSize="11" FontWeight="Bold" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 5. Error técnico -->
+                                    <DataGridTextColumn Header="Error / Observación" Binding="{Binding ErrorTecnico}" Width="*">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                <Setter Property="Foreground" Value="#DC2626" />
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+
+                    <!-- PANEL DE DETALLE DE LA PETICIÓN SELECCIONADA -->
+                    <Border Grid.Column="1" Style="{StaticResource CardPanel}" Margin="10,0,0,0">
+                        <Grid>
+                            <!-- Mensaje cuando no hay nada seleccionado -->
+                            <TextBlock Text="👈 Selecciona una petición para consultar el desglose completo." 
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="#94A3B8" FontSize="14"
+                                       Visibility="{Binding PeticionSeleccionada, Converter={StaticResource BoolToVisConv}}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PeticionSeleccionada}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <!-- Detalle cargado -->
+                            <Grid>
+                                <Grid.Style>
+                                    <Style TargetType="Grid">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PeticionSeleccionada}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+
+                                <Grid.RowDefinitions>
+                                    <!-- Cabecera de la petición -->
+                                    <RowDefinition Height="Auto" />
+                                    <!-- Tabs de detalle (Resultados vs JSON) -->
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <!-- Datos clave -->
+                                <Border Grid.Row="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Column="0" Grid.Row="0">
+                                            <TextBlock Text="SOLICITUD" FontSize="10" FontWeight="Bold" Foreground="#64748B" />
+                                            <TextBlock Text="{Binding PeticionSeleccionada.IdPeticion}" FontSize="15" FontWeight="Bold" Foreground="#0F172A" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1" Grid.Row="0">
+                                            <TextBlock Text="ESTADO" FontSize="10" FontWeight="Bold" Foreground="#64748B" />
+                                            <TextBlock Text="{Binding PeticionSeleccionada.EstadoFinal}" FontSize="13" FontWeight="Bold"
+                                                       Foreground="{Binding PeticionSeleccionada.EstadoFinal, Converter={StaticResource EstadoBrushConv}}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="0" Grid.Row="1" Margin="0,8,0,0">
+                                            <TextBlock Text="MUESTRA" FontSize="10" FontWeight="Bold" Foreground="#64748B" />
+                                            <TextBlock FontSize="12" Foreground="#334155">
+                                                <Run Text="{Binding PeticionSeleccionada.IdMuestra, Mode=OneWay}" FontWeight="SemiBold" />
+                                                <Run Text=" (" />
+                                                <Run Text="{Binding PeticionSeleccionada.TipoMuestra, Mode=OneWay}" />
+                                                <Run Text=")" />
+                                            </TextBlock>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1" Grid.Row="1" Margin="0,8,0,0">
+                                            <TextBlock Text="VALIDEZ MUESTRA" FontSize="10" FontWeight="Bold" Foreground="#64748B" />
+                                            <TextBlock FontSize="12" FontWeight="SemiBold">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Text" Value="❌ Inválida / Rechazada" />
+                                                        <Setter Property="Foreground" Value="#DC2626" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding PeticionSeleccionada.MuestraValida}" Value="True">
+                                                                <Setter Property="Text" Value="✔ Válida" />
+                                                                <Setter Property="Foreground" Value="#16A34A" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Sub-Pestañas de Detalle -->
+                                <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0">
+                                    <!-- TAB RESULTADOS CALCULADOS -->
+                                    <TabItem Header="Resultados Calculados" FontSize="12">
+                                        <Grid Margin="0,8,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <!-- Aviso de error si existe -->
+                                            <Border Grid.Row="0" Background="#FEF2F2" BorderBrush="#FCA5A5" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,8">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding PeticionSeleccionada.ErrorTecnico}" Value="{x:Null}">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding PeticionSeleccionada.ErrorTecnico}" Value="">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <TextBlock Text="{Binding PeticionSeleccionada.ErrorTecnico}" Foreground="#B91C1C" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            </Border>
+
+                                            <!-- DataGrid de resultados calculados -->
+                                            <DataGrid Grid.Row="1" ItemsSource="{Binding PeticionSeleccionada.ResultadosCalculados}"
+                                                      AutoGenerateColumns="False" IsReadOnly="True"
+                                                      HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                                      Background="White" RowHeight="32" BorderThickness="1" BorderBrush="#E2E8F0">
+                                                <DataGrid.Columns>
+                                                    <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="70">
+                                                        <DataGridTextColumn.ElementStyle>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="FontWeight" Value="Bold" />
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                                <Setter Property="Padding" Value="4,0" />
+                                                            </Style>
+                                                        </DataGridTextColumn.ElementStyle>
+                                                    </DataGridTextColumn>
+                                                    <DataGridTextColumn Header="Valor" Binding="{Binding ValorMedido}" Width="70">
+                                                        <DataGridTextColumn.ElementStyle>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                            </Style>
+                                                        </DataGridTextColumn.ElementStyle>
+                                                    </DataGridTextColumn>
+                                                    <DataGridTextColumn Header="Unidad" Binding="{Binding Unidad}" Width="70">
+                                                        <DataGridTextColumn.ElementStyle>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                                <Setter Property="Foreground" Value="#64748B" />
+                                                            </Style>
+                                                        </DataGridTextColumn.ElementStyle>
+                                                    </DataGridTextColumn>
+                                                    <DataGridTextColumn Header="Clasificación" Binding="{Binding Clasificacion}" Width="*">
+                                                        <DataGridTextColumn.ElementStyle>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                                <Setter Property="FontWeight" Value="SemiBold" />
+                                                                <Style.Triggers>
+                                                                    <Trigger Property="Text" Value="Dentro del intervalo">
+                                                                        <Setter Property="Foreground" Value="#15803D" />
+                                                                    </Trigger>
+                                                                    <Trigger Property="Text" Value="Fuera del intervalo">
+                                                                        <Setter Property="Foreground" Value="#B91C1C" />
+                                                                    </Trigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </DataGridTextColumn.ElementStyle>
+                                                    </DataGridTextColumn>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </Grid>
+                                    </TabItem>
+
+                                    <!-- TAB JSON RECIBIDO -->
+                                    <TabItem Header="JSON Recibido" FontSize="12">
+                                        <TextBox Text="{Binding PeticionSeleccionada.JsonRecibido, Mode=OneWay}"
+                                                 IsReadOnly="True" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                                 FontFamily="Consolas" FontSize="12" Margin="0,8,0,0" Padding="8"
+                                                 Background="#0F172A" Foreground="#38BDF8" BorderThickness="0" />
+                                    </TabItem>
+
+                                    <!-- TAB JSON RESPUESTA -->
+                                    <TabItem Header="JSON Respuesta" FontSize="12">
+                                        <TextBox Text="{Binding PeticionSeleccionada.JsonRespuesta, Mode=OneWay}"
+                                                 IsReadOnly="True" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                                 FontFamily="Consolas" FontSize="12" Margin="0,8,0,0" Padding="8"
+                                                 Background="#0F172A" Foreground="#4ADE80" BorderThickness="0" />
+                                    </TabItem>
+                                </TabControl>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- PESTAÑA 2: CONSOLA DE LOGS DEL SERVIDOR -->
+            <TabItem Header="💻 Consola del Servidor" FontSize="14" FontWeight="SemiBold">
+                <Border Style="{StaticResource CardPanel}" Margin="0,12,0,0" Background="#0F172A">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Registro de eventos en tiempo real (NamedPipeServerStream):" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,8" />
+                        <ListBox Grid.Row="1" ItemsSource="{Binding Logs}" Background="Transparent" BorderThickness="0"
+                                 FontFamily="Consolas" FontSize="12" Foreground="#E2E8F0" />
+                    </Grid>
+                </Border>
+            </TabItem>
+
+            <!-- PESTAÑA 3: ACERCA DE / AUTORES -->
+            <TabItem Header="ℹ Acerca de / Autores" FontSize="14" FontWeight="SemiBold">
+                <Border Style="{StaticResource CardPanel}" Margin="0,12,0,0">
+                    <StackPanel MaxWidth="700" HorizontalAlignment="Left" Margin="20">
+                        <TextBlock Text="Hospital_procesos" FontSize="24" FontWeight="Bold" Foreground="#1E293B" />
+                        <TextBlock Text="Aplicación Servidora de Procesamiento de Laboratorio Clínico" FontSize="14" Foreground="#64748B" Margin="0,2,0,16" />
+
+                        <Separator Margin="0,0,0,16" />
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Integrantes de la Pareja:" FontWeight="Bold" Foreground="#334155" />
+                            <TextBlock Grid.Column="1" Text="{Binding Autores}" FontWeight="SemiBold" Foreground="#0284C7" FontSize="14" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Asignaturas Integradas:" FontWeight="Bold" Foreground="#334155" />
+                            <TextBlock Grid.Column="1" Text="{Binding Asignaturas}" Foreground="#334155" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Versión y Plataforma:" FontWeight="Bold" Foreground="#334155" />
+                            <TextBlock Grid.Column="1" Text="{Binding FechaVersion}" Foreground="#334155" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Tubería Named Pipe:" FontWeight="Bold" Foreground="#334155" />
+                            <TextBlock Grid.Column="1" Text="\\.\pipe\HospitalLabPipe" FontFamily="Consolas" FontWeight="Bold" Foreground="#15803D" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Persistencia:" FontWeight="Bold" Foreground="#334155" />
+                            <TextBlock Grid.Column="1" Text="Data/historial_peticiones.json (sin base de datos)" Foreground="#334155" />
+                        </Grid>
+
+                        <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="6" Padding="14" Margin="0,16,0,0">
+                            <TextBlock TextWrapping="Wrap" Foreground="#1E40AF" FontSize="12">
+                                <Bold>Memoria Técnica:</Bold> Esta aplicación actúa como el servidor de procesos clínicos solicitado en la práctica integradora. Utiliza NamedPipeServerStream en un hilo secundario asíncrono para no bloquear la interfaz WPF, deserializa solicitudes JSON en una línea con System.Text.Json, ejecuta validaciones clínicas rigurosas y clasifica analíticas según los intervalos del catálogo médico hospitalario. Las actualizaciones a la vista se sincronizan mediante Dispatcher.InvokeAsync.
+                            </TextBlock>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+        </TabControl>
+
+        <!-- BARRA DE ESTADO INFERIOR -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="10" Height="10" Margin="0,0,8,0">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="#EF4444" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ServidorIniciado}" Value="True">
+                                        <Setter Property="Fill" Value="#10B981" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                    <TextBlock Text="Estado del Servidor: " FontWeight="SemiBold" Foreground="#475569" FontSize="12" />
+                    <TextBlock Text="{Binding EstadoServidor}" Foreground="#0F172A" FontSize="12" FontWeight="Bold" />
+                </StackPanel>
+
+                <TextBlock Grid.Column="1" Text="Canal: \\.\pipe\HospitalLabPipe | Codificación: UTF-8" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
     </Grid>
 </Window>

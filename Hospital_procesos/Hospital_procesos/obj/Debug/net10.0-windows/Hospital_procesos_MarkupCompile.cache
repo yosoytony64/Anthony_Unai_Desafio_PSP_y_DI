@@ -1,5 +1,5 @@
 ﻿Hospital_procesos
-1.0.0.0
+
 
 winexe
 C#
@@ -12,9 +12,9 @@ TRACE;DEBUG;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_O
 C:\Users\y4994\OneDrive\Escritorio\Desafio PSP-DI\Anthony_Unai_Desafio_PSP_y_DI\Hospital_procesos\Hospital_procesos\App.xaml
 11407045341
 
-61456848583
-2261098752703
+141458912520
+206-1309021234
 MainWindow.xaml;
 
-True
+False
 

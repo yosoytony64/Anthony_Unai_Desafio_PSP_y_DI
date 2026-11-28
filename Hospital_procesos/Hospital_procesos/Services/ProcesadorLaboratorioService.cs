@@ -99,19 +99,30 @@ namespace Hospital_procesos.Services
             };
         }
 
-        // Determina si el valor medido está dentro o fuera del intervalo clínico de referencia.
+        // Determina si el valor medido está dentro del intervalo, por encima o por debajo.
+        // Cumple con la especificación exacta de la interfaz y la base de datos:
+        // "Dentro del intervalo", "Por encima del intervalo", "Por debajo del intervalo".
         private static string Clasificar(string codigo, decimal valor, RangoReferencia rango)
         {
             if (codigo == "COL" || codigo == "TRI")
             {
-                // Para colesterol y triglicéridos el criterio clínico estándar es no superar el límite superior
-                return valor <= rango.Max ? "Dentro del intervalo" : "Fuera del intervalo";
+                // Colesterol y triglicéridos: umbral máximo recomendado
+                return valor <= rango.Max
+                    ? "Dentro del intervalo"
+                    : "Por encima del intervalo";
             }
 
-            // Para glucosa, hemoglobina y electrocardiograma se evalúa rango cerrado [Min, Max]
-            return (valor >= rango.Min && valor <= rango.Max)
-                ? "Dentro del intervalo"
-                : "Fuera del intervalo";
+            // Para glucosa, hemoglobina y electrocardiograma: rango cerrado [Min, Max]
+            if (valor < rango.Min)
+            {
+                return "Por debajo del intervalo";
+            }
+            if (valor > rango.Max)
+            {
+                return "Por encima del intervalo";
+            }
+
+            return "Dentro del intervalo";
         }
 
         private static RespuestaLab CrearRespuestaError(string idSolicitud, string mensajeError)

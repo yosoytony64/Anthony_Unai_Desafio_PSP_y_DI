@@ -1,5 +1,86 @@
 [
   {
+    "idPeticion": "SOL-2026-018",
+    "fechaHora": "2026-11-28T18:47:53.0258917+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Sangre)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-018",
+    "tipoMuestra": "Sangre",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-018\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-018\u0022,\r\n    \u0022tipo\u0022: \u0022Sangre\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 345,\r\n      \u0022unidad\u0022: \u0022lpm\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-018\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022ECG\u0022,\r\n      \u0022valorMedido\u0022: 345,\r\n      \u0022unidad\u0022: \u0022lpm\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por encima del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 345,
+        "unidad": "lpm"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "ECG",
+        "valorMedido": 345,
+        "unidad": "lpm",
+        "clasificacion": "Por encima del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-016",
+    "fechaHora": "2026-11-28T18:40:43.1501016+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Sangre)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-015",
+    "tipoMuestra": "Sangre",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-016\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-015\u0022,\r\n    \u0022tipo\u0022: \u0022Sangre\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022COL\u0022,\r\n      \u0022valorMedido\u0022: 64,\r\n      \u0022unidad\u0022: \u0022mg/dL\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-016\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022COL\u0022,\r\n      \u0022valorMedido\u0022: 64,\r\n      \u0022unidad\u0022: \u0022mg/dL\u0022,\r\n      \u0022clasificacion\u0022: \u0022Dentro del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "COL",
+        "valorMedido": 64,
+        "unidad": "mg/dL"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "COL",
+        "valorMedido": 64,
+        "unidad": "mg/dL",
+        "clasificacion": "Dentro del intervalo"
+      }
+    ]
+  },
+  {
+    "idPeticion": "SOL-2026-015",
+    "fechaHora": "2026-11-28T18:40:36.8363035+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Sangre)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-015",
+    "tipoMuestra": "Sangre",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-015\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-015\u0022,\r\n    \u0022tipo\u0022: \u0022Sangre\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022COL\u0022,\r\n      \u0022valorMedido\u0022: 64,\r\n      \u0022unidad\u0022: \u0022mg/dL\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-015\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022COL\u0022,\r\n      \u0022valorMedido\u0022: 64,\r\n      \u0022unidad\u0022: \u0022mg/dL\u0022,\r\n      \u0022clasificacion\u0022: \u0022Dentro del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "COL",
+        "valorMedido": 64,
+        "unidad": "mg/dL"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "COL",
+        "valorMedido": 64,
+        "unidad": "mg/dL",
+        "clasificacion": "Dentro del intervalo"
+      }
+    ]
+  },
+  {
     "idPeticion": "SOL-2026-014",
     "fechaHora": "2026-11-28T14:37:40.4384743+01:00",
     "tipoOperacion": "An\u00E1lisis de Laboratorio (Orina)",

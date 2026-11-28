@@ -6,10 +6,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <RootNamespace>Hospital_procesos</RootNamespace>
+    <AssemblyName>Hospital_procesos</AssemblyName>
   </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="MySql.EntityFrameworkCore" Version="10.0.12" />
-  </ItemGroup>
 
 </Project>

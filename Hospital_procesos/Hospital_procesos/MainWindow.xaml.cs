@@ -1,13 +1,6 @@
-﻿using System.Text;
+﻿using System.ComponentModel;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using Hospital_procesos.ViewModels;
 
 namespace Hospital_procesos
 {
@@ -16,9 +9,24 @@ namespace Hospital_procesos
     /// </summary>
     public partial class MainWindow : Window
     {
+        private readonly MainViewModel _viewModel;
+
         public MainWindow()
         {
             InitializeComponent();
+            _viewModel = new MainViewModel();
+            DataContext = _viewModel;
+        }
+
+        // Cierre ordenado de la aplicación y liberación del servidor Named Pipe
+        protected override async void OnClosing(CancelEventArgs e)
+        {
+            base.OnClosing(e);
+
+            if (_viewModel != null)
+            {
+                await _viewModel.DetenerServidorAsync();
+            }
         }
     }
 }

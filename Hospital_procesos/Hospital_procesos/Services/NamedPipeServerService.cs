@@ -146,19 +146,39 @@ namespace Hospital_procesos.Services
             }
         }
 
-        // Lee el mensaje JSON del cliente, valida, calcula resultados y devuelve la respuesta
+        // Lee el mensaje JSON del cliente, valida, calcula resultados y devuelve la respuesta.
+        // Sigue el mismo patrón del ejemplo del profesor (Receptor.cs): StreamReader + StreamWriter
+        // sobre el pipe, leer una línea, procesar, escribir una línea de respuesta y hacer flush/drain.
         private async Task ProcesarConexionClienteAsync(NamedPipeServerStream server, CancellationToken token)
         {
-            using var reader = new StreamReader(server, Encoding.UTF8, leaveOpen: true);
-            using var writer = new StreamWriter(server, Encoding.UTF8, leaveOpen: true) { AutoFlush = true };
+            // Leemos la línea JSON completa enviada por la Aplicación 1
+            // Usamos StreamReader/StreamWriter directamente sobre el pipe, igual que LaboratorioClient.cs
+            var reader = new StreamReader(server);
+            var writer = new StreamWriter(server) { AutoFlush = true };
 
-            string? lineaJson = await reader.ReadLineAsync(token).ConfigureAwait(false);
+            // Lectura con timeout propio para no quedarnos bloqueados indefinidamente
+            string? lineaJson;
+            using (var ctsLectura = CancellationTokenSource.CreateLinkedTokenSource(token))
+            {
+                ctsLectura.CancelAfter(10000); // 10 segundos máximo de espera
+                try
+                {
+                    lineaJson = await reader.ReadLineAsync(ctsLectura.Token).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException)
+                {
+                    LogMensaje?.Invoke(this, "Tiempo de espera agotado al leer del cliente.");
+                    return;
+                }
+            }
 
             if (string.IsNullOrWhiteSpace(lineaJson))
             {
                 LogMensaje?.Invoke(this, "El cliente se desconectó sin enviar datos.");
                 return;
             }
+
+            LogMensaje?.Invoke(this, $"JSON recibido ({lineaJson.Length} caracteres). Procesando...");
 
             var registro = new PeticionRegistro
             {
@@ -233,14 +253,19 @@ namespace Hospital_procesos.Services
             string lineaRespuesta = JsonSerializer.Serialize(respuesta, OpcionesCompactas);
             registro.JsonRespuesta = FormatearJson(lineaRespuesta);
 
-            // Enviamos la respuesta a la Aplicación 1
+            // Enviamos la respuesta a la Aplicación 1 de forma asíncrona y aseguramos el vaciado del búfer
             await writer.WriteLineAsync(lineaRespuesta).ConfigureAwait(false);
             await writer.FlushAsync().ConfigureAwait(false);
 
+            // Esperamos de forma segura a que el cliente (App 1) reciba los datos y cierre su extremo.
+            // Cuando App 1 termina de leer la línea y sale del 'using', el pipe se cierra en el cliente,
+            // provocando que ReadAsync en el servidor retorne 0 (EOF) inmediatamente sin cortar la tubería antes de tiempo.
             try
             {
-                // Esperamos que el cliente drene el pipe antes de desconectar
-                server.WaitForPipeDrain();
+                using var ctsFin = new CancellationTokenSource(3000);
+                using var ctsCombinado = CancellationTokenSource.CreateLinkedTokenSource(token, ctsFin.Token);
+                byte[] bufferFin = new byte[1];
+                await server.ReadAsync(bufferFin, 0, 1, ctsCombinado.Token).ConfigureAwait(false);
             }
             catch { }
 
