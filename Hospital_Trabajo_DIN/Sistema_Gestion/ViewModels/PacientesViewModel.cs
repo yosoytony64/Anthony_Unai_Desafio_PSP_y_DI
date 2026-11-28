@@ -22,13 +22,19 @@ namespace Sistema_Gestion.ViewModels
         // Campos privados
 
         private readonly PacienteRepository _repositorio = new();
+        private readonly CitaRepository _citaRepositorio = new();
+        private readonly MedicoRepository _medicoRepositorio = new();
+        private readonly HistorialRepository _historialRepositorio = new();
 
         private Paciente? _pacienteSeleccionado;   // fila elegida en el DataGrid
         private Paciente _pacienteEdicion = new(); // copia que se edita en el formulario
         private bool _esNuevo = true;              // true = creando, false = editando
         private string _textoBusqueda = "";
+        private int _citasHoy;
+        private int _totalMedicos;
+        private int _totalTratamientos;
 
-        // Son las mismas reglas que los Check de la BD.
+        // Expresiones regulares: son las MISMAS reglas que los CHECK de la BD.
         private static readonly Regex RegexDni = new(@"^[0-9XYZ][0-9]{7}[A-Z]$");
         private static readonly Regex RegexTelefono = new(@"^[0-9]{9}$");
         private static readonly Regex RegexEmail = new(@"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$");
@@ -40,7 +46,7 @@ namespace Sistema_Gestion.ViewModels
         public ObservableCollection<Paciente> Pacientes { get; } = new();
 
         // Vista de la lista con filtro (buscador). Es la que usa el DataGrid como ItemsSource.
-        public ICollectionView PacientesVista { get; }  
+        public ICollectionView PacientesVista { get; }
 
         // Opciones para los ComboBox.
         public string[] Generos { get; } = { "Femenino", "Masculino", "Otro" };
@@ -48,6 +54,25 @@ namespace Sistema_Gestion.ViewModels
 
         // Para la tarjeta "Pacientes registrados" del panel.
         public int TotalPacientes => Pacientes.Count;
+
+        // Contadores de las demás tarjetas del panel.
+        public int CitasHoy
+        {
+            get => _citasHoy;
+            set => SetProperty(ref _citasHoy, value);
+        }
+
+        public int TotalMedicos
+        {
+            get => _totalMedicos;
+            set => SetProperty(ref _totalMedicos, value);
+        }
+
+        public int TotalTratamientos
+        {
+            get => _totalTratamientos;
+            set => SetProperty(ref _totalTratamientos, value);
+        }
 
         // Paciente seleccionado en el DataGrid (SelectedItem, TwoWay).
         public Paciente? PacienteSeleccionado
@@ -121,11 +146,30 @@ namespace Sistema_Gestion.ViewModels
             CancelarCommand = new RelayCommand(_ => Cancelar());
 
             CargarPacientes();
+            CargarEstadisticas();
+        }
+
+        // Estadísticas de las tarjetas
+
+        // Lee los números de las tarjetas. Es público porque MainViewModel lo llama
+        // cada vez que se vuelve a esta pantalla, por si han cambiado citas o médicos.
+        public void CargarEstadisticas()
+        {
+            try
+            {
+                CitasHoy = _citaRepositorio.ContarHoy();
+                TotalMedicos = _medicoRepositorio.Contar();
+                TotalTratamientos = _historialRepositorio.ContarConTratamiento();
+            }
+            catch (Exception ex)
+            {
+                MensajeEstado = "No se pudieron cargar las estadísticas: " + ex.Message;
+            }
         }
 
         // Operaciones CRUD
 
-        // LEE: carga los pacientes desde la BD a la colección.
+        // LEER: carga los pacientes desde la BD a la colección.
         private void CargarPacientes()
         {
             try
@@ -166,7 +210,7 @@ namespace Sistema_Gestion.ViewModels
 
                 if (EsNuevo)
                 {
-                    // Insertamos y recogemos el id que genero MySQL.
+                    // CREAR: insertamos y recogemos el id que generó MySQL.
                     int id = _repositorio.Insertar(PacienteEdicion);
 
                     var nuevo = Clonar(PacienteEdicion);
@@ -176,7 +220,7 @@ namespace Sistema_Gestion.ViewModels
                 }
                 else
                 {
-                    // Actualizamos la BD y luego el objeto de la tabla.
+                    // ACTUALIZAR: actualizamos la BD y luego el objeto de la tabla.
                     _repositorio.Actualizar(PacienteEdicion);
                     CopiarValores(PacienteEdicion, PacienteSeleccionado!);
                 }
@@ -189,7 +233,7 @@ namespace Sistema_Gestion.ViewModels
             }
         }
 
-        // Pide confirmación y borra al paciente seleccionado.
+        // ELIMINAR: pide confirmación y borra al paciente seleccionado.
         private void Eliminar()
         {
             if (PacienteSeleccionado == null) return;
@@ -226,7 +270,7 @@ namespace Sistema_Gestion.ViewModels
             MensajeEstado = "";
         }
 
-        // Validación 
+        // Validación
 
         // Comprueba todas las reglas. Devuelve el texto del primer error
         // encontrado, o null si los datos son correctos.
@@ -265,9 +309,9 @@ namespace Sistema_Gestion.ViewModels
             return null; // todo correcto
         }
 
-        // Comprueba la letra del DNI/NIE -> posición en la cadena de letras.
+        // Comprueba la letra del DNI/NIE: número módulo 23 -> posición en la cadena de letras.
         // En un NIE, X, Y y Z se sustituyen por 0, 1 y 2.
-
+      
         private static bool LetraDniCorrecta(string dni)
         {
             const string letras = "TRWAGMYFPDXBNJZSQVHLCKE";
@@ -284,7 +328,7 @@ namespace Sistema_Gestion.ViewModels
             return letras[numero % 23] == dni[8];
         }
 
-        // Buscador 
+        // Buscador
 
         // Decide si una fila se muestra: coincide con nombre, DNI o teléfono.
         private bool FiltrarPaciente(object obj)
@@ -298,7 +342,7 @@ namespace Sistema_Gestion.ViewModels
                 || (p.Telefono?.Contains(texto, StringComparison.OrdinalIgnoreCase) ?? false);
         }
 
-        // Utilidades 
+        // Utilidades
 
         // Crea una copia independiente de un paciente.
         private static Paciente Clonar(Paciente o)

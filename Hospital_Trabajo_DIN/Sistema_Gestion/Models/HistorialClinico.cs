@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using Sistema_Gestion.Helpers;
 
 namespace Sistema_Gestion.Models
@@ -13,6 +14,8 @@ namespace Sistema_Gestion.Models
         private string _diagnostico = "";
         private string? _tratamiento = "";
         private string? _observaciones = "";
+        private string _pacienteNombre = "";
+        private string _medicoNombre = "";
 
         public int IdHistorial { get => _idHistorial; set => SetProperty(ref _idHistorial, value); }
         public int IdPaciente { get => _idPaciente; set => SetProperty(ref _idPaciente, value); }
@@ -22,5 +25,12 @@ namespace Sistema_Gestion.Models
         public string Diagnostico { get => _diagnostico; set => SetProperty(ref _diagnostico, value); }
         public string? Tratamiento { get => _tratamiento; set => SetProperty(ref _tratamiento, value); }
         public string? Observaciones { get => _observaciones; set => SetProperty(ref _observaciones, value); }
+
+        // No son columnas de la tabla ([NotMapped]): sirven para enseñar nombres en el DataGrid.
+        [NotMapped]
+        public string PacienteNombre { get => _pacienteNombre; set => SetProperty(ref _pacienteNombre, value); }
+
+        [NotMapped]
+        public string MedicoNombre { get => _medicoNombre; set => SetProperty(ref _medicoNombre, value); }
     }
 }

@@ -3,10 +3,10 @@ using Sistema_Gestion.Models;
 
 namespace Sistema_Gestion.Data
 {
-    // Repositorio de citas
+    // Repositorio de citas. Mismo patrón que PacienteRepository.
     public class CitaRepository
     {
-        // LEER
+        // LEER: todas las citas, con el nombre del paciente y del médico.
         public List<Cita> ObtenerTodas()
         {
             using var contexto = new HospitalContext();
@@ -35,7 +35,7 @@ namespace Sistema_Gestion.Data
             return lista;
         }
 
-        // CREAR
+        // CREAR: inserta y devuelve el id generado por MySQL.
         public int Insertar(Cita c)
         {
             using var contexto = new HospitalContext();
@@ -55,7 +55,7 @@ namespace Sistema_Gestion.Data
             contexto.SaveChanges();
         }
 
-        // BORRAR
+        // ELIMINAR. Si la cita tiene historial clínico asociado, id_cita pasa a NULL (ON DELETE SET NULL).
         public void Eliminar(int idCita)
         {
             using var contexto = new HospitalContext();
@@ -88,6 +88,19 @@ namespace Sistema_Gestion.Data
                                         && c.FechaHora == fechaHora
                                         && c.Estado != "Cancelada"
                                         && c.IdCita != idExcluir);
+        }
+
+        // Para la tarjeta "Citas hoy": citas de hoy que no están canceladas.
+        public int ContarHoy()
+        {
+            using var contexto = new HospitalContext();
+
+            DateTime hoy = DateTime.Today;
+            DateTime manana = hoy.AddDays(1);
+
+            return contexto.Citas.Count(c => c.FechaHora >= hoy
+                                          && c.FechaHora < manana
+                                          && c.Estado != "Cancelada");
         }
     }
 }

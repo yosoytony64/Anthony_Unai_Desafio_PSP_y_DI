@@ -15,6 +15,7 @@ namespace Sistema_Gestion.ViewModels
         // Un ViewModel por pantalla; se crean una vez y se reutilizan.
         private readonly PacientesViewModel _pacientesViewModel;
         private readonly CitasViewModel _citasViewModel;
+        private readonly HistorialViewModel _historialViewModel;
         private readonly PruebasViewModel _pruebasViewModel;
 
         // Se lanza al pulsar "Cerrar sesión"; la ventana se suscribe para volver al login.
@@ -41,11 +42,13 @@ namespace Sistema_Gestion.ViewModels
                 ? ""
                 : $"{Sesion.UsuarioActual.NombreUsuario} ({Sesion.UsuarioActual.Rol})";
 
-        // Control de acceso por rol: recepción no puede entrar en el laboratorio.
-        public bool PuedeVerLaboratorio => Sesion.UsuarioActual?.Rol != "Recepcion";
+        // Control de acceso por rol: recepción no puede ver datos clínicos
+        // (historial y laboratorio).
+        public bool EsPersonalClinico => Sesion.UsuarioActual?.Rol != "Recepcion";
 
         public ICommand MostrarPacientesCommand { get; }
         public ICommand MostrarCitasCommand { get; }
+        public ICommand MostrarHistorialCommand { get; }
         public ICommand MostrarLaboratorioCommand { get; }
         public ICommand CerrarSesionCommand { get; }
         public ICommand AcercaDeCommand { get; }
@@ -55,10 +58,13 @@ namespace Sistema_Gestion.ViewModels
         {
             _pacientesViewModel = new PacientesViewModel();
             _citasViewModel = new CitasViewModel();
+            _historialViewModel = new HistorialViewModel();
             _pruebasViewModel = new PruebasViewModel();
 
             MostrarPacientesCommand = new RelayCommand(_ =>
             {
+                // Actualizamos los números de las tarjetas (citas de hoy, médicos...).
+                _pacientesViewModel.CargarEstadisticas();
                 SeccionActual = "Pacientes";
                 VistaActual = _pacientesViewModel;
             });
@@ -69,6 +75,13 @@ namespace Sistema_Gestion.ViewModels
                 _citasViewModel.CargarDatos();
                 SeccionActual = "Citas";
                 VistaActual = _citasViewModel;
+            });
+
+            MostrarHistorialCommand = new RelayCommand(_ =>
+            {
+                _historialViewModel.CargarDatos();
+                SeccionActual = "Historial";
+                VistaActual = _historialViewModel;
             });
 
             MostrarLaboratorioCommand = new RelayCommand(_ =>
@@ -86,7 +99,7 @@ namespace Sistema_Gestion.ViewModels
 
             AcercaDeCommand = new RelayCommand(_ =>
                 MessageBox.Show(
-                    "Hospital - Sistema de Gestión\nVersión 1.0.0\n\nAutores: [Anthony y Unai]",
+                    "Hospital - Sistema de Gestión\nVersión 1.0.0\n\nAutores: UNAI Y ANTHONY",
                     "Acerca de",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information));

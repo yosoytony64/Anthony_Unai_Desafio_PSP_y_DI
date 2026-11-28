@@ -1,5 +1,32 @@
 [
   {
+    "idPeticion": "SOL-2026-033",
+    "fechaHora": "2026-11-28T21:04:27.4950775+01:00",
+    "tipoOperacion": "An\u00E1lisis de Laboratorio (Saliva)",
+    "estadoFinal": "Procesada correctamente",
+    "errorTecnico": null,
+    "idMuestra": "M-033",
+    "tipoMuestra": "Saliva",
+    "muestraValida": true,
+    "jsonRecibido": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-033\u0022,\r\n  \u0022muestra\u0022: {\r\n    \u0022idMuestra\u0022: \u0022M-033\u0022,\r\n    \u0022tipo\u0022: \u0022Saliva\u0022,\r\n    \u0022valida\u0022: true\r\n  },\r\n  \u0022pruebas\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022GLU\u0022,\r\n      \u0022valorMedido\u0022: 54,\r\n      \u0022unidad\u0022: \u0022mg/dL\u0022\r\n    }\r\n  ]\r\n}",
+    "jsonRespuesta": "{\r\n  \u0022idSolicitud\u0022: \u0022SOL-2026-033\u0022,\r\n  \u0022estado\u0022: \u0022Procesada correctamente\u0022,\r\n  \u0022resultados\u0022: [\r\n    {\r\n      \u0022codigo\u0022: \u0022GLU\u0022,\r\n      \u0022valorMedido\u0022: 54,\r\n      \u0022unidad\u0022: \u0022mg/dL\u0022,\r\n      \u0022clasificacion\u0022: \u0022Por debajo del intervalo\u0022\r\n    }\r\n  ]\r\n}",
+    "pruebasRecibidas": [
+      {
+        "codigo": "GLU",
+        "valorMedido": 54,
+        "unidad": "mg/dL"
+      }
+    ],
+    "resultadosCalculados": [
+      {
+        "codigo": "GLU",
+        "valorMedido": 54,
+        "unidad": "mg/dL",
+        "clasificacion": "Por debajo del intervalo"
+      }
+    ]
+  },
+  {
     "idPeticion": "SOL-2026-032",
     "fechaHora": "2026-11-28T19:46:35.2120755+01:00",
     "tipoOperacion": "An\u00E1lisis de Laboratorio (Suero)",

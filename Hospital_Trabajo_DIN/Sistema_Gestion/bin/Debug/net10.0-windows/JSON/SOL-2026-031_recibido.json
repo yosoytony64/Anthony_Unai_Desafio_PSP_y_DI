@@ -1,0 +1,18 @@
+{
+  "idSolicitud": "SOL-2026-031",
+  "estado": "Procesada correctamente",
+  "resultados": [
+    {
+      "codigo": "ECG",
+      "valorMedido": 32,
+      "unidad": "lpm",
+      "clasificacion": "Por debajo del intervalo"
+    },
+    {
+      "codigo": "TRI",
+      "valorMedido": 31,
+      "unidad": "mg/dL",
+      "clasificacion": "Dentro del intervalo"
+    }
+  ]
+}

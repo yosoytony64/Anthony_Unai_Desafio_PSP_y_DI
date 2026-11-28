@@ -1,0 +1,15 @@
+{
+  "idSolicitud": "SOL-2026-032",
+  "muestra": {
+    "idMuestra": "M-032",
+    "tipo": "Suero",
+    "valida": true
+  },
+  "pruebas": [
+    {
+      "codigo": "TRI",
+      "valorMedido": 43,
+      "unidad": "mg/dL"
+    }
+  ]
+}

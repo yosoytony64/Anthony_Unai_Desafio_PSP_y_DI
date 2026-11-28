@@ -1,0 +1,15 @@
+{
+  "idSolicitud": "SOL-2026-033",
+  "muestra": {
+    "idMuestra": "M-033",
+    "tipo": "Saliva",
+    "valida": true
+  },
+  "pruebas": [
+    {
+      "codigo": "GLU",
+      "valorMedido": 54,
+      "unidad": "mg/dL"
+    }
+  ]
+}

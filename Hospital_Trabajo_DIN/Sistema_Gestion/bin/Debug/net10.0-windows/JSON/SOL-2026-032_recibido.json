@@ -1,0 +1,12 @@
+{
+  "idSolicitud": "SOL-2026-032",
+  "estado": "Procesada correctamente",
+  "resultados": [
+    {
+      "codigo": "TRI",
+      "valorMedido": 43,
+      "unidad": "mg/dL",
+      "clasificacion": "Dentro del intervalo"
+    }
+  ]
+}

@@ -1,11 +1,10 @@
-using Sistema_Gestion.Helpers;
 using System.ComponentModel.DataAnnotations.Schema;
+using Sistema_Gestion.Helpers;
 
 namespace Sistema_Gestion.Models
 {
-    // Tabla 'citas'. Es la tabla intermedia de la relación N:M entre
-    // pacientes y médicos, con atributos propios (fecha_hora, motivo, estado).
-    
+    // Tabla 'citas'. Es la tabla intermedia de la relación N:M entre pacientes y médicos,
+    // con atributos propios: fecha_hora, motivo y estado.
     public class Cita : ObservableObject
     {
         private int _idCita;
@@ -31,5 +30,10 @@ namespace Sistema_Gestion.Models
 
         [NotMapped]
         public string MedicoNombre { get => _medicoNombre; set => SetProperty(ref _medicoNombre, value); }
+
+        // Texto para el ComboBox de citas de la pantalla de historial (solo lectura, no es columna).
+        // La cita con id 0 es una cita "vacía" que representa "sin cita asociada".
+        public string Descripcion =>
+            IdCita == 0 ? "(Sin cita)" : $"{PacienteNombre} - {FechaHora:dd/MM/yyyy HH:mm} - {Motivo}";
     }
 }

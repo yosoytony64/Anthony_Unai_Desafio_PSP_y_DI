@@ -1,0 +1,20 @@
+{
+  "idSolicitud": "SOL-2026-031",
+  "muestra": {
+    "idMuestra": "M-019",
+    "tipo": "Sangre",
+    "valida": true
+  },
+  "pruebas": [
+    {
+      "codigo": "ECG",
+      "valorMedido": 32,
+      "unidad": "lpm"
+    },
+    {
+      "codigo": "TRI",
+      "valorMedido": 31,
+      "unidad": "mg/dL"
+    }
+  ]
+}

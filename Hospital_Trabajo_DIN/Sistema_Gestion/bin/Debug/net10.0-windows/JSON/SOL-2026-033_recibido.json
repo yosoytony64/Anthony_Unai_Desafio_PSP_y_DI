@@ -1,0 +1,12 @@
+{
+  "idSolicitud": "SOL-2026-033",
+  "estado": "Procesada correctamente",
+  "resultados": [
+    {
+      "codigo": "GLU",
+      "valorMedido": 54,
+      "unidad": "mg/dL",
+      "clasificacion": "Por debajo del intervalo"
+    }
+  ]
+}

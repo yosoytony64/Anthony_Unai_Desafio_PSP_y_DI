@@ -17,5 +17,13 @@ namespace Sistema_Gestion.Data
                            .ThenBy(m => m.Nombre)
                            .ToList();
         }
+
+        // Para la tarjeta "Profesionales".
+        public int Contar()
+        {
+            using var contexto = new HospitalContext();
+
+            return contexto.Medicos.Count();
+        }
     }
 }

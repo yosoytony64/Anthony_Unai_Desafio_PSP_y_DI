@@ -1,0 +1,15 @@
+{
+  "idSolicitud": "SOL-2026-022",
+  "muestra": {
+    "idMuestra": "M-019",
+    "tipo": "Saliva",
+    "valida": true
+  },
+  "pruebas": [
+    {
+      "codigo": "ECG",
+      "valorMedido": 32,
+      "unidad": "lpm"
+    }
+  ]
+}

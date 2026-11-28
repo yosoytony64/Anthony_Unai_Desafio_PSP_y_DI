@@ -22,6 +22,9 @@
         <DataTemplate DataType="{x:Type vm:CitasViewModel}">
             <views:CitasView/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HistorialViewModel}">
+            <views:HistorialView/>
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:PruebasViewModel}">
             <views:PruebasView/>
         </DataTemplate>
@@ -122,8 +125,21 @@
                         </Button.Style>
                     </Button>
 
+                    <Button Content="Historial" Command="{Binding MostrarHistorialCommand}"
+                        Visibility="{Binding EsPersonalClinico, Converter={StaticResource BoolAVisible}}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource BotonMenu}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SeccionActual}" Value="Historial">
+                                        <Setter Property="Background" Value="#2F6FED"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
                     <Button Content="Laboratorio" Command="{Binding MostrarLaboratorioCommand}"
-                        Visibility="{Binding PuedeVerLaboratorio, Converter={StaticResource BoolAVisible}}">
+                        Visibility="{Binding EsPersonalClinico, Converter={StaticResource BoolAVisible}}">
                         <Button.Style>
                             <Style TargetType="Button" BasedOn="{StaticResource BotonMenu}">
                                 <Style.Triggers>
