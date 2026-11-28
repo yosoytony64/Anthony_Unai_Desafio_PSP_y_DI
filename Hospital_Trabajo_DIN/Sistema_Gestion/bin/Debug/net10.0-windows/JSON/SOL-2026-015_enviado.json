@@ -1,0 +1,15 @@
+{
+  "idSolicitud": "SOL-2026-015",
+  "muestra": {
+    "idMuestra": "M-015",
+    "tipo": "Sangre",
+    "valida": true
+  },
+  "pruebas": [
+    {
+      "codigo": "COL",
+      "valorMedido": 64,
+      "unidad": "mg/dL"
+    }
+  ]
+}

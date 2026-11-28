@@ -1,0 +1,12 @@
+{
+  "idSolicitud": "SOL-2026-018",
+  "estado": "Procesada correctamente",
+  "resultados": [
+    {
+      "codigo": "ECG",
+      "valorMedido": 345,
+      "unidad": "lpm",
+      "clasificacion": "Por encima del intervalo"
+    }
+  ]
+}

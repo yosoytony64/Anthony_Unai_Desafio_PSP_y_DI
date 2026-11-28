@@ -1,0 +1,15 @@
+{
+  "idSolicitud": "SOL-2026-018",
+  "muestra": {
+    "idMuestra": "M-018",
+    "tipo": "Sangre",
+    "valida": true
+  },
+  "pruebas": [
+    {
+      "codigo": "ECG",
+      "valorMedido": 345,
+      "unidad": "lpm"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "idSolicitud": "SOL-2026-017",
+  "muestra": {
+    "idMuestra": "M-017",
+    "tipo": "Sangre",
+    "valida": true
+  },
+  "pruebas": [
+    {
+      "codigo": "GLU",
+      "valorMedido": 234,
+      "unidad": "mg/dL"
+    }
+  ]
+}
