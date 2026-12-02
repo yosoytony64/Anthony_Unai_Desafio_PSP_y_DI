@@ -1,0 +1,12 @@
+{
+  "idSolicitud": "SOL-2026-034",
+  "estado": "Procesada correctamente",
+  "resultados": [
+    {
+      "codigo": "COL",
+      "valorMedido": 34,
+      "unidad": "mg/dL",
+      "clasificacion": "Dentro del intervalo"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "idSolicitud": "SOL-2026-034",
+  "muestra": {
+    "idMuestra": "M-034",
+    "tipo": "Orina",
+    "valida": true
+  },
+  "pruebas": [
+    {
+      "codigo": "COL",
+      "valorMedido": 34,
+      "unidad": "mg/dL"
+    }
+  ]
+}
